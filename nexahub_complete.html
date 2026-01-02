@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexaHub | Future of Investment</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Orbitron:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* CSS Variables & Reset */
+        :root {
+            --bg-dark: #05070a;
+            --bg-panel: #0b101a;
+            --primary-cyan: #00f2ff;
+            --primary-purple: #bc13fe;
+            --text-main: #ffffff;
+            --text-muted: #a0aec0;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            --gradient-main: linear-gradient(135deg, var(--primary-cyan), var(--primary-purple));
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            overflow-x: hidden;
+            min-height: 100vh;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(188, 19, 254, 0.08), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(0, 242, 255, 0.08), transparent 25%);
+        }
+
+        h1, h2, h3, h4, h5, h6 { font-family: 'Orbitron', sans-serif; letter-spacing: 1px; }
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        ul { list-style: none; }
+
+        /* Utility Classes */
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .flex { display: flex; }
+        .grid { display: grid; }
+        .hidden { display: none !important; }
+        .text-cyan { color: var(--primary-cyan); }
+        .text-purple { color: var(--primary-purple); }
+        .btn {
+            padding: 12px 24px;
+            border-radius: 4px;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+        .btn-primary {
+            background: rgba(0, 242, 255, 0.1);
+            border-color: var(--primary-cyan);
+            color: var(--primary-cyan);
+            box-shadow: 0 0 15px rgba(0, 242, 255, 0.2);
+        }
+        .btn-primary:hover {
+            background: var(--primary-cyan);
+            color: #000;
+            box-shadow: 0 0 30px rgba(0, 242, 255, 0.4);
+        }
+        .btn-secondary {
+            background: rgba(188, 19, 254, 0.1);
+            border-color: var(--primary-purple);
+            color: var(--primary-purple);
+        }
+        .btn-secondary:hover {
+            background: var(--primary-purple);
+            color: #fff;
+            box-shadow: 0 0 30px rgba(188, 19, 254, 0.4);
+        }
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: var(--glass-shadow);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+        .glass-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            z-index: 1000;
+            background: rgba(5, 7, 10, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 1rem 0;
+        }
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            font-family: 'Orbitron', sans-serif;
+            background: var(--gradient-main);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .nav-links { display: flex; gap: 2rem; }
+        .nav-links a {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            position: relative;
+        }
+        .nav-links a:hover, .nav-links a.active { color: var(--primary-cyan); }
+        .nav-links a::after {
+            content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px;
+            background: var(--primary-cyan); transition: width 0.3s;
+        }
+        .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+
+        /* Sections */
+        .page-section {
+            padding-top: 100px;
+            padding-bottom: 60px;
+            min-height: 100vh;
+            animation: fadeIn 0.5s ease;
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Home Hero */
+        .hero {
+            text-align: center;
+            padding: 100px 20px;
+            position: relative;
+        }
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 3rem;
+        }
+        .hero-bg-glow {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, rgba(0, 242, 255, 0.1) 0%, transparent 70%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+        .feature-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--primary-cyan);
+        }
+
+        /* Initiatives Page */
+        .filters-bar {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        .search-input, .filter-select {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            color: var(--text-main);
+            padding: 10px 16px;
+            border-radius: 4px;
+            font-family: 'Inter', sans-serif;
+            outline: none;
+        }
+        .search-input:focus, .filter-select:focus { border-color: var(--primary-cyan); }
+        .search-input { flex: 1; min-width: 200px; }
+
+        .initiative-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            opacity: 0.8;
+        }
+        .progress-bar {
+            height: 6px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 3px;
+            margin: 1rem 0;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: var(--gradient-main);
+            width: 0%;
+            transition: width 1s ease;
+        }
+        .card-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+        .badge {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        .badge-cyan { background: rgba(0, 242, 255, 0.15); color: var(--primary-cyan); }
+        .badge-purple { background: rgba(188, 19, 254, 0.15); color: var(--primary-purple); }
+
+        /* Initiative Details */
+        .details-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .details-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+        }
+        @media (max-width: 768px) { .details-grid { grid-template-columns: 1fr; } }
+
+        /* Investors Page */
+        .investor-card { text-align: center; }
+        .investor-avatar {
+            width: 100px; height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 1rem;
+            border: 2px solid var(--primary-cyan);
+            padding: 4px;
+            background: transparent;
+        }
+
+        /* Dashboard */
+        .dashboard-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .stat-value { font-size: 2rem; font-weight: 700; margin: 0.5rem 0; font-family: 'Orbitron'; }
+        .activity-list { display: flex; flex-direction: column; gap: 1rem; }
+        .activity-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: rgba(255,255,255,0.02);
+            border-radius: 8px;
+        }
+
+        /* Auth */
+        .auth-container {
+            max-width: 400px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .auth-form input {
+            width: 100%;
+            margin-bottom: 1rem;
+            padding: 12px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            color: #fff;
+            border-radius: 4px;
+        }
+        .role-switch {
+            display: flex;
+            margin-bottom: 1.5rem;
+            background: rgba(255,255,255,0.05);
+            border-radius: 4px;
+            padding: 4px;
+        }
+        .role-option {
+            flex: 1;
+            padding: 8px;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: 0.3s;
+        }
+        .role-option.active { background: var(--glass-border); color: var(--primary-cyan); }
+
+        /* FAQ */
+        .faq-item { margin-bottom: 1rem; }
+        .faq-question {
+            padding: 1.5rem;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .faq-answer {
+            padding: 0 1.5rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+            background: rgba(255,255,255,0.01);
+        }
+        .faq-item.active .faq-answer {
+            padding: 1.5rem;
+            max-height: 200px;
+        }
+        .faq-item.active .faq-question { border-color: var(--primary-cyan); }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--glass-border);
+            padding: 3rem 0;
+            margin-top: 4rem;
+            text-align: center;
+            color: var(--text-muted);
+        }
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo" onclick="navigateTo('home')" style="cursor: pointer;">
+                <i class="fas fa-cube"></i> NEXAHUB
+            </div>
+            <div class="nav-links">
+                <a href="#" onclick="navigateTo('home')" id="nav-home" class="active">Home</a>
+                <a href="#" onclick="navigateTo('initiatives')" id="nav-initiatives">Initiatives</a>
+                <a href="#" onclick="navigateTo('investors')" id="nav-investors">Investors</a>
+                <a href="#" onclick="navigateTo('dashboard')" id="nav-dashboard">Dashboard</a>
+            </div>
+            <div>
+                <button class="btn btn-primary" onclick="navigateTo('auth')">Login</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main id="main-content">
+        <!-- Content injected via JS -->
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="#" onclick="navigateTo('faq')">FAQ</a>
+                <a href="#" onclick="navigateTo('terms')">Terms & Conditions</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Contact</a>
+            </div>
+            <p>&copy; 2030 NexaHub. Where Ideas Meet Capital.</p>
+        </div>
+    </footer>
+
+    <script>
+        // State
+        const state = {
+            currentPage: 'home',
+            initiatives: [
+                { id: 1, title: "NeuroLink AI", category: "HealthTech", goal: 500000, raised: 350000, daysLeft: 12, image: "https://images.unsplash.com/photo-1576086213369-97a306d36557?auto=format&fit=crop&w=500&q=80", founder: "Dr. Elena Vos" },
+                { id: 2, title: "Quantum Shield", category: "CyberSecurity", goal: 1200000, raised: 100000, daysLeft: 45, image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=500&q=80", founder: "Marcus Chen" },
+                { id: 3, title: "EcoSynthetics", category: "CleanTech", goal: 750000, raised: 600000, daysLeft: 5, image: "https://images.unsplash.com/photo-1532601224476-15c79f2f7a51?auto=format&fit=crop&w=500&q=80", founder: "Sarah Jenkins" },
+                { id: 4, title: "Orbital Logistics", category: "SpaceTech", goal: 2500000, raised: 2100000, daysLeft: 20, image: "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=500&q=80", founder: "Cmdr. Alex Ray" },
+                { id: 5, title: "MetaVerse Edu", category: "EdTech", goal: 300000, raised: 45000, daysLeft: 60, image: "https://images.unsplash.com/photo-1614728263952-84ea256f9679?auto=format&fit=crop&w=500&q=80", founder: "Priya Patel" },
+                { id: 6, title: "AgriDrone Systems", category: "AgriTech", goal: 450000, raised: 400000, daysLeft: 8, image: "https://images.unsplash.com/photo-1508614589041-895b8c9e695e?auto=format&fit=crop&w=500&q=80", founder: "John Doe" }
+            ],
+            investors: [
+                { id: 1, name: "Aria Sterling", focus: "AI & Robotics", totalInvested: "5.2M", image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=200&q=80" },
+                { id: 2, name: "Leo Vance", focus: "FinTech", totalInvested: "8.1M", image: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=200&q=80" },
+                { id: 3, name: "Satoshi Nakamoto II", focus: "Blockchain", totalInvested: "12M", image: "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=200&q=80" },
+                { id: 4, name: "Elena Musk", focus: "SpaceTech", totalInvested: "25M", image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=200&q=80" }
+            ]
+        };
+
+        // Router
+        function navigateTo(pageId, params = null) {
+            state.currentPage = pageId;
+            
+            // Update Nav
+            document.querySelectorAll('.nav-links a').forEach(el => el.classList.remove('active'));
+            const navLink = document.getElementById(`nav-${pageId}`);
+            if (navLink) navLink.classList.add('active');
+
+            // Render
+            const main = document.getElementById('main-content');
+            main.innerHTML = '';
+            window.scrollTo(0, 0);
+
+            switch(pageId) {
+                case 'home': renderHome(main); break;
+                case 'initiatives': renderInitiatives(main); break;
+                case 'initiative-details': renderInitiativeDetails(main, params); break;
+                case 'investors': renderInvestors(main); break;
+                case 'investor-profile': renderInvestorProfile(main, params); break;
+                case 'dashboard': renderDashboard(main); break;
+                case 'auth': renderAuth(main); break;
+                case 'faq': renderFAQ(main); break;
+                case 'terms': renderTerms(main); break;
+                default: renderHome(main);
+            }
+        }
+
+        // Render Functions
+        function renderHome(container) {
+            container.innerHTML = `
+                <section class="hero page-section">
+                    <div class="hero-bg-glow"></div>
+                    <div class="container">
+                        <h1>WHERE IDEAS<br><span class="text-cyan">MEET CAPITAL</span></h1>
+                        <p>The premier decentralized 2030 investment gateway connecting visionary founders with elite global investors.</p>
+                        <div style="display: flex; gap: 1rem; justify-content: center;">
+                            <button class="btn btn-primary" onclick="navigateTo('initiatives')">Explore Initiatives</button>
+                            <button class="btn btn-secondary" onclick="navigateTo('investors')">Meet Investors</button>
+                        </div>
+                        
+                        <div class="features-grid">
+                            <div class="glass-card">
+                                <i class="fas fa-brain feature-icon"></i>
+                                <h3>AI Matching</h3>
+                                <p style="color: var(--text-muted); margin-top: 0.5rem;">Smart algorithms connect you with the perfect investment partners based on thesis and traction.</p>
+                            </div>
+                            <div class="glass-card">
+                                <i class="fas fa-shield-alt feature-icon"></i>
+                                <h3>Secure Escrow</h3>
+                                <p style="color: var(--text-muted); margin-top: 0.5rem;">Funds are held securely and released upon milestone verification via smart contracts.</p>
+                            </div>
+                            <div class="glass-card">
+                                <i class="fas fa-chart-line feature-icon"></i>
+                                <h3>Real-Time Analytics</h3>
+                                <p style="color: var(--text-muted); margin-top: 0.5rem;">Live dashboards providing predictive ROI modeling and market insights.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <section class="page-section" style="background: rgba(0,0,0,0.2);">
+                    <div class="container">
+                        <h2 style="text-align: center; margin-bottom: 3rem;">Why NexaHub?</h2>
+                        <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+                            <div class="glass-card">
+                                <h3 class="text-purple">For Founders</h3>
+                                <ul style="margin-top: 1rem; color: var(--text-muted); line-height: 1.8;">
+                                    <li><i class="fas fa-check text-cyan"></i> Access to global capital</li>
+                                    <li><i class="fas fa-check text-cyan"></i> Automated due diligence</li>
+                                    <li><i class="fas fa-check text-cyan"></i> Mentorship network</li>
+                                </ul>
+                            </div>
+                            <div class="glass-card">
+                                <h3 class="text-cyan">For Investors</h3>
+                                <ul style="margin-top: 1rem; color: var(--text-muted); line-height: 1.8;">
+                                    <li><i class="fas fa-check text-purple"></i> Pre-vetted high-growth startups</li>
+                                    <li><i class="fas fa-check text-purple"></i> Diversified portfolio tools</li>
+                                    <li><i class="fas fa-check text-purple"></i> Liquid secondary market</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            `;
+        }
+
+        function renderInitiatives(container) {
+            const cardsHtml = state.initiatives.map(item => {
+                const percent = Math.round((item.raised / item.goal) * 100);
+                return `
+                <div class="glass-card initiative-card">
+                    <img src="${item.image}" alt="${item.title}">
+                    <div class="card-meta">
+                        <span class="badge badge-cyan">${item.category}</span>
+                        <span><i class="far fa-clock"></i> ${item.daysLeft} days left</span>
+                    </div>
+                    <h3>${item.title}</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">Revolutionizing the ${item.category} industry with next-gen tech.</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: ${percent}%"></div>
+                    </div>
+                    <div class="card-meta">
+                        <span>$${(item.raised/1000).toFixed(0)}k raised</span>
+                        <span>${percent}%</span>
+                    </div>
+                    <button class="btn btn-primary" style="width: 100%" onclick="navigateTo('initiative-details', ${item.id})">View Details</button>
+                </div>
+                `;
+            }).join('');
+
+            container.innerHTML = `
+                <section class="page-section container">
+                    <h2 style="margin-bottom: 2rem;">Explore Initiatives</h2>
+                    <div class="filters-bar">
+                        <input type="text" class="search-input" placeholder="Search initiatives...">
+                        <select class="filter-select">
+                            <option>All Industries</option>
+                            <option>HealthTech</option>
+                            <option>FinTech</option>
+                            <option>SpaceTech</option>
+                        </select>
+                        <select class="filter-select">
+                            <option>Trending</option>
+                            <option>Newest</option>
+                            <option>Ending Soon</option>
+                        </select>
+                    </div>
+                    <div class="grid" style="grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 2rem;">
+                        ${cardsHtml}
+                    </div>
+                </section>
+            `;
+            
+            // Trigger animations
+            setTimeout(() => {
+                document.querySelectorAll('.progress-fill').forEach(el => {
+                    const width = el.style.width;
+                    el.style.width = '0%';
+                    setTimeout(() => el.style.width = width, 100);
+                });
+            }, 100);
+        }
+
+        function renderInitiativeDetails(container, id) {
+            const item = state.initiatives.find(i => i.id === id) || state.initiatives[0];
+            const percent = Math.round((item.raised / item.goal) * 100);
+
+            container.innerHTML = `
+                <section class="page-section container">
+                    <button class="btn btn-secondary" onclick="navigateTo('initiatives')" style="margin-bottom: 2rem; padding: 8px 16px;"><i class="fas fa-arrow-left"></i> Back</button>
+                    
+                    <div class="details-header">
+                        <div>
+                            <span class="badge badge-cyan" style="font-size: 1rem; margin-bottom: 0.5rem; display: inline-block;">${item.category}</span>
+                            <h1 style="font-size: 3rem;">${item.title}</h1>
+                        </div>
+                        <div style="text-align: right;">
+                            <div style="font-size: 1.5rem; font-weight: bold; color: var(--primary-cyan);">$${item.raised.toLocaleString()}</div>
+                            <div style="color: var(--text-muted);">raised of $${item.goal.toLocaleString()} goal</div>
+                        </div>
+                    </div>
+
+                    <div class="details-grid">
+                        <div class="glass-card">
+                            <img src="${item.image}" style="width: 100%; height: 400px; object-fit: cover; border-radius: 8px; margin-bottom: 2rem;" alt="Project Image">
+                            <h3>About the Initiative</h3>
+                            <p style="color: var(--text-muted); line-height: 1.6; margin-top: 1rem;">
+                                This project aims to redefine the boundaries of ${item.category} by leveraging cutting-edge technology. 
+                                We are building a decentralized, scalable solution that addresses key market inefficiencies.
+                                <br><br>
+                                Our team consists of industry veterans and technical experts committed to delivering value to our stakeholders.
+                            </p>
+                        </div>
+                        
+                        <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                            <div class="glass-card">
+                                <h3>Funding Status</h3>
+                                <div class="progress-bar" style="height: 12px; margin: 1.5rem 0;">
+                                    <div class="progress-fill" style="width: ${percent}%"></div>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 1.5rem;">
+                                    <span>${percent}% Funded</span>
+                                    <span>${item.daysLeft} Days Left</span>
+                                </div>
+                                <button class="btn btn-primary" style="width: 100%; font-size: 1.1rem;">Invest Now</button>
+                            </div>
+
+                            <div class="glass-card">
+                                <h3>Founder</h3>
+                                <div style="display: flex; align-items: center; gap: 1rem; margin-top: 1rem;">
+                                    <div style="width: 50px; height: 50px; background: #333; border-radius: 50%;"></div>
+                                    <div>
+                                        <div style="font-weight: bold;">${item.founder}</div>
+                                        <div style="font-size: 0.8rem; color: var(--text-muted);">CEO & Founder</div>
+                                    </div>
+                                </div>
+                                <button class="btn btn-secondary" style="width: 100%; margin-top: 1rem;">Contact Founder</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            `;
+            setTimeout(() => {
+                const fill = document.querySelector('.progress-fill');
+                if(fill) {
+                    const width = fill.style.width;
+                    fill.style.width = '0%';
+                    setTimeout(() => fill.style.width = width, 100);
+                }
+            }, 100);
+        }
+
+        function renderInvestors(container) {
+            const cardsHtml = state.investors.map(inv => `
+                <div class="glass-card investor-card">
+                    <img src="${inv.image}" class="investor-avatar" alt="${inv.name}">
+                    <h3>${inv.name}</h3>
+                    <p class="text-cyan" style="margin: 0.5rem 0;">${inv.focus}</p>
+                    <div style="margin: 1rem 0; padding: 1rem; background: rgba(255,255,255,0.03); border-radius: 8px;">
+                        <div style="font-size: 0.8rem; color: var(--text-muted);">Total Invested</div>
+                        <div style="font-size: 1.2rem; font-weight: bold;">$${inv.totalInvested}</div>
+                    </div>
+                    <button class="btn btn-secondary" onclick="navigateTo('investor-profile', ${inv.id})">View Profile</button>
+                </div>
+            `).join('');
+
+            container.innerHTML = `
+                <section class="page-section container">
+                    <h2 style="margin-bottom: 2rem;">Elite Investors</h2>
+                    <div class="filters-bar">
+                        <input type="text" class="search-input" placeholder="Find investors...">
+                        <select class="filter-select"><option>All Sectors</option></select>
+                    </div>
+                    <div class="grid" style="grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 2rem;">
+                        ${cardsHtml}
+                    </div>
+                </section>
+            `;
+        }
+
+        function renderInvestorProfile(container, id) {
+            const inv = state.investors.find(i => i.id === id) || state.investors[0];
+            container.innerHTML = `
+                <section class="page-section container">
+                    <button class="btn btn-secondary" onclick="navigateTo('investors')" style="margin-bottom: 2rem; padding: 8px 16px;"><i class="fas fa-arrow-left"></i> Back</button>
+                    
+                    <div class="glass-card" style="display: flex; align-items: center; gap: 2rem; margin-bottom: 2rem; flex-wrap: wrap;">
+                        <img src="${inv.image}" style="width: 150px; height: 150px; border-radius: 50%; border: 3px solid var(--primary-cyan);" alt="${inv.name}">
+                        <div>
+                            <h1 style="margin-bottom: 0.5rem;">${inv.name}</h1>
+                            <p class="text-cyan" style="font-size: 1.2rem; margin-bottom: 1rem;">${inv.focus} Investor</p>
+                            <p style="color: var(--text-muted); max-width: 600px;">
+                                Experienced venture capitalist focused on early-stage disruptive technologies. 
+                                Passionate about helping founders build the future of humanity through sustainable and scalable innovation.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-stats">
+                        <div class="glass-card" style="text-align: center;">
+                            <div style="color: var(--text-muted);">Total Invested</div>
+                            <div class="stat-value text-cyan">$${inv.totalInvested}</div>
+                        </div>
+                        <div class="glass-card" style="text-align: center;">
+                            <div style="color: var(--text-muted);">Initiatives Backed</div>
+                            <div class="stat-value text-purple">14</div>
+                        </div>
+                        <div class="glass-card" style="text-align: center;">
+                            <div style="color: var(--text-muted);">Avg. Ticket Size</div>
+                            <div class="stat-value">$250k</div>
+                        </div>
+                    </div>
+
+                    <h3>Investment History</h3>
+                    <div class="grid" style="grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 1.5rem;">
+                        <div class="glass-card">
+                            <h4>NeuroLink AI</h4>
+                            <p style="color: var(--text-muted); font-size: 0.9rem;">Seed Round • 2024</p>
+                            <div style="margin-top: 0.5rem; font-weight: bold;">$500,000 Invested</div>
+                        </div>
+                        <div class="glass-card">
+                            <h4>Quantum Shield</h4>
+                            <p style="color: var(--text-muted); font-size: 0.9rem;">Series A • 2023</p>
+                            <div style="margin-top: 0.5rem; font-weight: bold;">$1,200,000 Invested</div>
+                        </div>
+                    </div>
+                </section>
+            `;
+        }
+
+        function renderDashboard(container) {
+            container.innerHTML = `
+                <section class="page-section container">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                        <h2>Dashboard</h2>
+                        <div style="display: flex; align-items: center; gap: 1rem;">
+                            <span class="badge badge-cyan">Investor Account</span>
+                            <div style="width: 40px; height: 40px; background: #333; border-radius: 50%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-stats">
+                        <div class="glass-card">
+                            <div style="color: var(--text-muted);">Total Funds Invested</div>
+                            <div class="stat-value">$1,240,000</div>
+                            <div style="color: #4ade80; font-size: 0.9rem;"><i class="fas fa-arrow-up"></i> 12% this month</div>
+                        </div>
+                        <div class="glass-card">
+                            <div style="color: var(--text-muted);">Active Initiatives</div>
+                            <div class="stat-value">8</div>
+                            <div style="color: var(--text-muted); font-size: 0.9rem;">2 pending approval</div>
+                        </div>
+                        <div class="glass-card">
+                            <div style="color: var(--text-muted);">Current ROI</div>
+                            <div class="stat-value text-cyan">+22.4%</div>
+                            <div style="color: var(--text-muted); font-size: 0.9rem;">Projected: +35%</div>
+                        </div>
+                    </div>
+
+                    <div class="grid" style="grid-template-columns: 2fr 1fr; gap: 2rem;">
+                        <div class="glass-card">
+                            <h3 style="margin-bottom: 1.5rem;">Portfolio Performance</h3>
+                            <!-- Mock Chart Visual -->
+                            <div style="height: 250px; display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--glass-border);">
+                                <div style="width: 100%; background: rgba(0, 242, 255, 0.2); height: 30%;"></div>
+                                <div style="width: 100%; background: rgba(0, 242, 255, 0.3); height: 45%;"></div>
+                                <div style="width: 100%; background: rgba(0, 242, 255, 0.4); height: 40%;"></div>
+                                <div style="width: 100%; background: rgba(0, 242, 255, 0.5); height: 60%;"></div>
+                                <div style="width: 100%; background: rgba(0, 242, 255, 0.6); height: 55%;"></div>
+                                <div style="width: 100%; background: rgba(0, 242, 255, 0.7); height: 75%;"></div>
+                                <div style="width: 100%; background: rgba(0, 242, 255, 0.8); height: 90%;"></div>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; color: var(--text-muted); font-size: 0.8rem; margin-top: 0.5rem;">
+                                <span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span>
+                            </div>
+                        </div>
+
+                        <div class="glass-card">
+                            <h3 style="margin-bottom: 1.5rem;">Recent Activity</h3>
+                            <div class="activity-list">
+                                <div class="activity-item">
+                                    <div style="width: 8px; height: 8px; background: var(--primary-cyan); border-radius: 50%;"></div>
+                                    <div>
+                                        <div style="font-size: 0.9rem;">Invested in <strong>NeuroLink AI</strong></div>
+                                        <div style="font-size: 0.75rem; color: var(--text-muted);">2 hours ago</div>
+                                    </div>
+                                </div>
+                                <div class="activity-item">
+                                    <div style="width: 8px; height: 8px; background: var(--primary-purple); border-radius: 50%;"></div>
+                                    <div>
+                                        <div style="font-size: 0.9rem;">Milestone Reached: <strong>EcoSynthetics</strong></div>
+                                        <div style="font-size: 0.75rem; color: var(--text-muted);">1 day ago</div>
+                                    </div>
+                                </div>
+                                <div class="activity-item">
+                                    <div style="width: 8px; height: 8px; background: #fff; border-radius: 50%;"></div>
+                                    <div>
+                                        <div style="font-size: 0.9rem;">New Message from <strong>Marcus Chen</strong></div>
+                                        <div style="font-size: 0.75rem; color: var(--text-muted);">3 days ago</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            `;
+        }
+
+        function renderAuth(container) {
+            container.innerHTML = `
+                <section class="page-section container" style="display: flex; align-items: center; justify-content: center;">
+                    <div class="glass-card auth-container">
+                        <h2 style="margin-bottom: 2rem;">Welcome to NexaHub</h2>
+                        
+                        <div class="role-switch">
+                            <div class="role-option active" onclick="this.parentElement.children[1].classList.remove('active'); this.classList.add('active');">Investor</div>
+                            <div class="role-option" onclick="this.parentElement.children[0].classList.remove('active'); this.classList.add('active');">Founder</div>
+                        </div>
+
+                        <form class="auth-form" onsubmit="event.preventDefault(); navigateTo('dashboard');">
+                            <input type="email" placeholder="Email Address" required>
+                            <input type="password" placeholder="Password" required>
+                            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Login</button>
+                        </form>
+                        
+                        <p style="margin-top: 1.5rem; font-size: 0.9rem; color: var(--text-muted);">
+                            Don't have an account? <a href="#" class="text-cyan">Register Now</a>
+                        </p>
+                    </div>
+                </section>
+            `;
+        }
+
+        function renderFAQ(container) {
+            container.innerHTML = `
+                <section class="page-section container" style="max-width: 800px;">
+                    <h2 style="text-align: center; margin-bottom: 3rem;">Frequently Asked Questions</h2>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="this.parentElement.classList.toggle('active')">
+                            <span>How does the AI matching work?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p style="padding-top: 1rem;">Our proprietary AI analyzes over 50 data points including investment thesis, past performance, industry trends, and founder track record to create high-probability matches.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="this.parentElement.classList.toggle('active')">
+                            <span>Is my investment secure?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p style="padding-top: 1rem;">Yes. All funds are held in smart contract escrows and are only released when startups meet pre-defined, verified milestones.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="this.parentElement.classList.toggle('active')">
+                            <span>What are the fees?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p style="padding-top: 1rem;">NexaHub charges a 2% management fee on invested capital and a 10% carry on profits realized from successful exits.</p>
+                        </div>
+                    </div>
+                </section>
+            `;
+        }
+
+        function renderTerms(container) {
+            container.innerHTML = `
+                <section class="page-section container" style="max-width: 800px;">
+                    <h2 style="margin-bottom: 2rem;">Terms & Conditions</h2>
+                    <div class="glass-card" style="line-height: 1.8; color: var(--text-muted);">
+                        <p>Last updated: January 2030</p>
+                        <br>
+                        <h4 style="color: #fff;">1. Acceptance of Terms</h4>
+                        <p>By accessing and using NexaHub, you accept and agree to be bound by the terms and provision of this agreement.</p>
+                        <br>
+                        <h4 style="color: #fff;">2. Investment Risks</h4>
+                        <p>Investing in startups involves a high degree of risk. You acknowledge that you are capable of evaluating the merits and risks of such investments.</p>
+                        <br>
+                        <h4 style="color: #fff;">3. Platform Role</h4>
+                        <p>NexaHub acts solely as a facilitator connecting investors and founders. We do not provide investment advice or guarantee returns.</p>
+                        <br>
+                        <h4 style="color: #fff;">4. Intellectual Property</h4>
+                        <p>All content, design, and code on this platform are the exclusive property of NexaHub Inc.</p>
+                    </div>
+                </section>
+            `;
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            navigateTo('home');
+        });
+
+    </script>
+</body>
+</html>
